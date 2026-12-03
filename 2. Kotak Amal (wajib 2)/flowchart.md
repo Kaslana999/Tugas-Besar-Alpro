@@ -1,0 +1,37 @@
+# Flowchart Program Kotak Amal
+
+```mermaid
+flowchart TD
+    Start(["Mulai"]) --> Login["Input username dan password"]
+    Login --> CekLogin{"username == 'masjid' dan password == 'berkahberkah'?"}
+
+    CekLogin -- Tidak --> LoginGagal["Tampilkan pesan login gagal"]
+    LoginGagal --> End(["Selesai"])
+
+    CekLogin -- Ya --> Init["Inisialisasi daftar donatur dan jumlah = 0"]
+    Init --> InputTgl["Input tanggal infaq kotak amal"]
+    InputTgl --> TanyaInput["Tanya: Input data donatur? (y/t)"]
+
+    TanyaInput --> CekPilih{"pilihan == 'y' atau 'Y'?"}
+    CekPilih -- Ya --> CekPenuh{"jumlah >= 100?"}
+    CekPenuh -- Ya --> Penuh["Tampilkan kapasitas penuh"]
+    Penuh --> CekKosong
+
+    CekPenuh -- Tidak --> InputData["Input nama, alamat, nominal"]
+    InputData --> Cari["Cari donatur dengan nama dan alamat sama"]
+    Cari --> CekAda{"Donatur ditemukan?"}
+    CekAda -- Ya --> Gabung["Tambahkan nominal ke data yang ada"]
+    CekAda -- Tidak --> Tambah["Simpan sebagai donatur baru, jumlah++"]
+    Gabung --> Simpan["Tampilkan: Data berhasil disimpan"]
+    Tambah --> Simpan
+    Simpan --> TanyaInput
+
+    CekPilih -- Tidak --> CekKosong{"jumlah == 0?"}
+    CekKosong -- Ya --> Kosong["Tampilkan belum ada data dan total Rp0"]
+    Kosong --> End
+
+    CekKosong -- Tidak --> Urut["Urutkan donatur descending berdasarkan nominal"]
+    Urut --> Hitung["Hitung total infak dan 25% donasi bencana"]
+    Hitung --> Tampil["Tampilkan donatur terbesar, total, 25% donasi, dan peringkat (formatRupiah)"]
+    Tampil --> End
+```
