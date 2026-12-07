@@ -134,9 +134,7 @@ void tampilkanLaporan(Donatur daftar[], int jumlah, const string& tanggal) {
     cetakGaris();
 
     if (jumlah == 0) {
-        cout << "Belum ada data donatur yang diinputkan.\n";
-        cout << "Total keseluruhan uang infak tanggal " << tanggal << " adalah sebesar Rp0\n";
-        cout << "Adapun 25% dari infaq yaitu sebesar Rp0 akan digunakan sebagai donasi bencana alam\n";
+        cout << "Tidak ada donatur di tanggal " << tanggal << ".\n";
         cetakGaris();
         return;
     }
@@ -149,11 +147,11 @@ void tampilkanLaporan(Donatur daftar[], int jumlah, const string& tanggal) {
     }
 
     cout << "Donatur dengan sumbangan paling besar adalah " << daftar[0].nama
-         << " dari " << daftar[0].alamat
-         << " sebesar " << formatRupiah(daftar[0].nominal) << "\n";
+        << " dari " << daftar[0].alamat
+        << " sebesar " << formatRupiah(daftar[0].nominal) << "\n";
 
     cout << "Total keseluruhan uang infak tanggal " << tanggal
-         << " adalah sebesar " << formatRupiah(total) << "\n";
+        << " adalah sebesar " << formatRupiah(total) << "\n";
 
     cout << "Adapun 25% dari infaq yaitu sebesar " << formatRupiah(total / 4);
     if (total % 4 != 0) {
@@ -164,7 +162,7 @@ void tampilkanLaporan(Donatur daftar[], int jumlah, const string& tanggal) {
     cout << "Urutan peringkat donatur:\n";
     for (int i = 0; i < jumlah; i++) {
         cout << "  " << (i + 1) << ". " << daftar[i].nama
-             << " (" << daftar[i].alamat << ") - " << formatRupiah(daftar[i].nominal) << "\n";
+            << " (" << daftar[i].alamat << ") - " << formatRupiah(daftar[i].nominal) << "\n";
     }
     cetakGaris();
 }
