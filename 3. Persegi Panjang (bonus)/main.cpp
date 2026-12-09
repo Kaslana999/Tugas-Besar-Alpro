@@ -49,7 +49,7 @@ long long hitungTidakKomparabel(const PersegiPanjang daftar[], int n) {
         cout << "\n--- Proses Pengecekan Setiap Pasangan ---\n";
     }
 
-    for (int i = 0; i < n - 1; i++) {
+    for (int i = 0; i <= n - 2; i++) {
         for (int j = i + 1; j < n; j++) {
             bool komparabel = apakahKomparabel(daftar[i], daftar[j]);
             if (!komparabel) {
