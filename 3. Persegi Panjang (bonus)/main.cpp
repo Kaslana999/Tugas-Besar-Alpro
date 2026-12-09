@@ -1,93 +1,90 @@
-#include <algorithm>
 #include <iostream>
-#include <vector>
 
 using namespace std;
 
-const int MAX_COORD = 10001;
+const int MAX_N = 10000;
 
 struct PersegiPanjang {
-    int a; // sisi terpendek
-    int b; // sisi terpanjang
+    int id; // nomor urut input (1..N)
+    int a;  // sisi terpendek
+    int b;  // sisi terpanjang
 };
 
-bool bandingkan(const PersegiPanjang& p, const PersegiPanjang& q) {
-    if (p.a != q.a) {
-        return p.a < q.a;
-    }
-    return p.b < q.b;
-}
-
-class FenwickTree {
-private:
-    vector<int> bit;
-    int n;
-
-public:
-    FenwickTree(int size) : bit(size + 1, 0), n(size) {}
-
-    void tambah(int idx, int val) {
-        for (; idx <= n; idx += idx & -idx) {
-            bit[idx] += val;
-        }
-    }
-
-    int jumlahPrefix(int idx) const {
-        int sum = 0;
-        for (; idx > 0; idx -= idx & -idx) {
-            sum += bit[idx];
-        }
-        return sum;
-    }
-};
-
-int main() {
-    int n;
-    cout << "Masukkan jumlah persegi panjang (N): ";
-    if (!(cin >> n)) {
-        return 0;
-    }
-
-    vector<PersegiPanjang> daftar(n);
+// Prosedur untuk membaca input dan menormalisasi ukuran (rotasi/translasi)
+void inputPersegiPanjang(PersegiPanjang daftar[], int n) {
+    cout << "\n--- Proses Input & Normalisasi Ukuran (Rotasi/Translasi) ---\n";
     for (int i = 0; i < n; i++) {
         int x1, y1, x2, y2;
         cout << "Persegi panjang ke-" << (i + 1) << " (x1 y1 x2 y2): ";
         cin >> x1 >> y1 >> x2 >> y2;
+
         int w = x2 - x1;
         int h = y2 - y1;
         if (w < 0) w = -w;
         if (h < 0) h = -h;
+
+        daftar[i].id = i + 1;
         daftar[i].a = (w < h) ? w : h;
         daftar[i].b = (w > h) ? w : h;
+
+        if (n <= 50) {
+            cout << "  -> R" << daftar[i].id
+                << ": lebar = " << w << ", tinggi = " << h
+                << " => ukuran (a, b) = (" << daftar[i].a << ", " << daftar[i].b << ")\n";
+        }
     }
+}
 
-    sort(daftar.begin(), daftar.end(), bandingkan);
+// Fungsi untuk mengecek apakah dua persegi panjang komparabel
+bool apakahKomparabel(const PersegiPanjang& p, const PersegiPanjang& q) {
+    return (p.a <= q.a && p.b <= q.b) || (q.a <= p.a && q.b <= p.b);
+}
 
-    FenwickTree bit(MAX_COORD);
+// Fungsi untuk menghitung jumlah pasangan yang tidak komparabel
+long long hitungTidakKomparabel(const PersegiPanjang daftar[], int n) {
     long long tidakKomparabel = 0;
-    int totalTerpasang = 0;
+    bool tampilDetail = (n <= 50);
 
-    int i = 0;
-    while (i < n) {
-        int j = i;
-        while (j < n && daftar[j].a == daftar[i].a) {
-            // Hitung persegi panjang sebelumnya (a_prev < a) yang memiliki b_prev > b
-            int leqB = bit.jumlahPrefix(daftar[j].b + 1);
-            tidakKomparabel += (totalTerpasang - leqB);
-            j++;
-        }
-
-        // Masukkan seluruh grup dengan nilai a yang sama ke Fenwick Tree
-        for (int k = i; k < j; k++) {
-            bit.tambah(daftar[k].b + 1, 1);
-            totalTerpasang++;
-        }
-
-        i = j;
+    if (tampilDetail) {
+        cout << "\n--- Proses Pengecekan Setiap Pasangan ---\n";
     }
 
-    cout << "Jumlah pasangan persegi panjang yang tidak komparabel: "
-         << tidakKomparabel << "\n";
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = i + 1; j < n; j++) {
+            bool komparabel = apakahKomparabel(daftar[i], daftar[j]);
+            if (!komparabel) {
+                tidakKomparabel++;
+            }
+
+            if (tampilDetail) {
+                cout << "  R" << daftar[i].id << " (" << daftar[i].a << ", " << daftar[i].b << ") vs "
+                    << "R" << daftar[j].id << " (" << daftar[j].a << ", " << daftar[j].b << ") -> ";
+                if (komparabel) {
+                    cout << "Komparabel\n";
+                } else {
+                    cout << "TIDAK komparabel (Total sementara: " << tidakKomparabel << ")\n";
+                }
+            }
+        }
+    }
+
+    return tidakKomparabel;
+}
+
+int main() {
+    int n;
+    cout << "Masukkan jumlah persegi panjang (N): ";
+    if (!(cin >> n) || n < 1 || n > MAX_N) {
+        return 0;
+    }
+
+    PersegiPanjang daftar[MAX_N];
+    inputPersegiPanjang(daftar, n);
+
+    long long hasil = hitungTidakKomparabel(daftar, n);
+
+    cout << "\nJumlah pasangan persegi panjang yang tidak komparabel: "
+        << hasil << "\n";
 
     return 0;
 }
