@@ -47,10 +47,10 @@ bool login() {
     if (username == "masjid" && password == "berkahberkah") {
         cout << "\nLogin berhasil!\n\n";
         return true;
+    } else {
+        cout << "\nUsername atau password salah. Program berhenti.\n";
+        return false;
     }
-
-    cout << "\nUsername atau password salah. Program berhenti.\n";
-    return false;
 }
 
 // Proses Input
