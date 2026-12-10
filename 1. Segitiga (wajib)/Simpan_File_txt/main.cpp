@@ -30,6 +30,7 @@ void cetakSegitigaKeStream(ostream& out, const Segitiga& s) {
                 out << " ";
         }
         out << "\n";
+        }
     }
 }
 
