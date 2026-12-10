@@ -24,13 +24,13 @@ void cetakSegitigaKeStream(ostream& out, const Segitiga& s) {
         for (int j = 1; j <= s.tinggi - i; j++) {
             out << " ";
         }
-        for (int j = 1; j <= s.tinggi; j++) {
+        for (int j = 1; j <= i; j++) {
             out << s.karakter;
             if (j < i) {
                 out << " ";
+            }
         }
         out << "\n";
-        }
     }
 }
 
