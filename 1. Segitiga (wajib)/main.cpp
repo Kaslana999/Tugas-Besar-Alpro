@@ -28,7 +28,7 @@ void cetakSegitiga(const Segitiga& s) {
         for (int j = 1; j <= s.tinggi - i; j++) {
             cout << " ";
         }
-        for (int j = 1; j <= hitungJumlahKarakter(i); j++) {
+        for (int j = 1; j <= s.tinggi; j++) {
             cout << s.karakter;
             if (j < i) {
                 cout << " ";
