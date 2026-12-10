@@ -17,18 +17,13 @@ Segitiga inputSegitiga() {
     return s;
 }
 
-// Fungsi untuk menghitung jumlah karakter pada baris tertentu
-int hitungJumlahKarakter(int baris) {
-    return 2 * baris - 1;
-}
-
 // Prosedur untuk mencetak pola segitiga
 void cetakSegitiga(const Segitiga& s) {
     for (int i = 1; i <= s.tinggi; i++) {
         for (int j = 1; j <= s.tinggi - i; j++) {
             cout << " ";
         }
-        for (int j = 1; j <= s.tinggi; j++) {
+        for (int j = 1; j <= i; j++) {
             cout << s.karakter;
             if (j < i) {
                 cout << " ";
