@@ -18,11 +18,6 @@ Segitiga inputSegitiga() {
     return s;
 }
 
-// Fungsi untuk menghitung jumlah karakter pada baris tertentu
-int hitungJumlahKarakter(int baris) {
-    return 2 * baris - 1;
-}
-
 // Prosedur helper untuk menulis pola segitiga ke stream (layar atau file)
 void cetakSegitigaKeStream(ostream& out, const Segitiga& s) {
     for (int i = 1; i <= s.tinggi; i++) {
@@ -31,6 +26,8 @@ void cetakSegitigaKeStream(ostream& out, const Segitiga& s) {
         }
         for (int j = 1; j <= hitungJumlahKarakter(i); j++) {
             out << s.karakter;
+            if (j < i) {
+                out << " ";
         }
         out << "\n";
     }
