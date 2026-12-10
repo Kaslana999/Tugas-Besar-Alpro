@@ -30,6 +30,9 @@ void cetakSegitiga(const Segitiga& s) {
         }
         for (int j = 1; j <= hitungJumlahKarakter(i); j++) {
             cout << s.karakter;
+            if (j < i) {
+                cout << " ";
+            }
         }
         cout << "\n";
     }
