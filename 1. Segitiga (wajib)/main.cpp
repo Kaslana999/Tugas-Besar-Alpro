@@ -40,4 +40,4 @@ int main() {
     cetakSegitiga(s);
 
     return 0;
-}
+} 
