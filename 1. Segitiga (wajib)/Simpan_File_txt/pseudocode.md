@@ -1,73 +1,77 @@
 # Pseudocode Program Segitiga
 
 ```text
-TIPE DATA
-    Segitiga = RECORD
-        tinggi   : integer
-        karakter : char
-    END RECORD
+// Definisi Tipe Data Terstruktur
+TIPE Segitiga : RECORD
+    tinggi   : INTEGER
+    karakter : CHAR
+END RECORD
 
+// Fungsi untuk membaca input pengguna
 FUNGSI inputSegitiga() -> Segitiga
 DEKLARASI
     s : Segitiga
 ALGORITMA
     TAMPILKAN "Masukkan bilangan bulat: "
-    INPUT s.tinggi
-
+    BACA s.tinggi
     TAMPILKAN "Masukkan karakter: "
-    INPUT s.karakter
-
+    BACA s.karakter
     KEMBALIKAN s
-AKHIR FUNGSI
+END FUNGSI
 
-FUNGSI hitungJumlahKarakter(baris : integer) -> integer
-ALGORITMA
-    KEMBALIKAN 2 * baris - 1
-AKHIR FUNGSI
-
-PROSEDUR cetakSegitigaKeStream(IN/OUT out : stream, IN s : Segitiga)
+// Prosedur helper untuk mencetak pola ke stream (layar atau file)
+PROSEDUR cetakSegitigaKeStream(out : OUTPUT_STREAM, s : Segitiga)
 DEKLARASI
-    i, j : integer
+    i, j : INTEGER
 ALGORITMA
-    UNTUK i = 1 SAMPAI s.tinggi LAKUKAN
-        UNTUK j = 1 SAMPAI s.tinggi - i LAKUKAN
-            TULIS KE out: " "
-        AKHIR UNTUK
+    UNTUK i <- 1 SAMPAI s.tinggi LAKUKAN
+        // Cetak spasi sebelah kiri
+        UNTUK j <- 1 SAMPAI (s.tinggi - i) LAKUKAN
+            TULIS " " KE out
+        END UNTUK
+        
+        // Cetak karakter beserta spasi pemisah di tengah
+        UNTUK j <- 1 SAMPAI i LAKUKAN
+            TULIS s.karakter KE out
+            JIKA j < i MAKA
+                TULIS " " KE out
+            END JIKA
+        END UNTUK
+        
+        TULIS BARIS_BARU KE out
+    END UNTUK
+END PROSEDUR
 
-        UNTUK j = 1 SAMPAI hitungJumlahKarakter(i) LAKUKAN
-            TULIS KE out: s.karakter
-        AKHIR UNTUK
-
-        TULIS KE out: baris baru
-    AKHIR UNTUK
-AKHIR PROSEDUR
-
-PROSEDUR cetakSegitiga(IN s : Segitiga)
+// Prosedur untuk menampilkan segitiga ke konsol/layar
+PROSEDUR cetakSegitiga(s : Segitiga)
 ALGORITMA
-    PANGGIL cetakSegitigaKeStream(layar, s)
-AKHIR PROSEDUR
+    PANGGIL cetakSegitigaKeStream(LAYAR_KONSOL, s)
+END PROSEDUR
 
-PROSEDUR simpanSegitigaKeFile(IN s : Segitiga)
+// Prosedur untuk menyimpan segitiga ke file eksternal
+PROSEDUR simpanSegitigaKeFile(s : Segitiga)
 DEKLARASI
-    file : ofstream
+    file : FILE_KELUARAN
 ALGORITMA
-    BUKA file "hasil_segitiga.txt"
-    JIKA file gagal dibuka MAKA
+    BUKA file DENGAN NAMA "hasil_segitiga.txt"
+    
+    JIKA file TIDAK_TERBUKA MAKA
         TAMPILKAN "Gagal menyimpan hasil ke file."
-        KEMBALI
-    AKHIR JIKA
-
+        KELUAR PROSEDUR
+    END JIKA
+    
     PANGGIL cetakSegitigaKeStream(file, s)
     TUTUP file
     TAMPILKAN "Hasil segitiga berhasil disimpan ke file: hasil_segitiga.txt"
-AKHIR PROSEDUR
+END PROSEDUR
 
-PROGRAM UTAMA
+// Program Utama
+ALGORITMA UTAMA
 DEKLARASI
     s : Segitiga
 ALGORITMA
-    s = inputSegitiga()
+    s <- PANGGIL inputSegitiga()
     PANGGIL cetakSegitiga(s)
     PANGGIL simpanSegitigaKeFile(s)
-AKHIR PROGRAM UTAMA
+END PROGRAM
 ```
