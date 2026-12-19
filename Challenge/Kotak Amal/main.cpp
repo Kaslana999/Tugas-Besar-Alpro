@@ -14,7 +14,6 @@ const long long MAX_NOMINAL = 999999999999999LL;
 
 // Semua poin disimpan dalam skala x1000 (1 poin = 1000 satuan) agar tidak ada galat desimal.
 // Poin dasar = 0,1% x nominal = nominal / 1000 poin = sama dengan nominal dalam skala x1000.
-// Jadi poin dasar tidak perlu disimpan sendiri: nilainya sama dengan nominal.
 const long long BONUS_TERBALIK = 1000LL * 1000LL;  // 1.000 poin
 
 struct Tanggal {
